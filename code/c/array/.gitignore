@@ -1,0 +1,19 @@
+# CMake build directories
+/build/
+/build-*/
+/cmake-build-*/
+
+# CMake artifacts from in-source builds
+/CMakeCache.txt
+/CMakeFiles/
+/Makefile
+/build.ninja
+/.ninja_deps
+/.ninja_log
+/cmake_install.cmake
+/compile_commands.json
+/CTestTestfile.cmake
+/DartConfiguration.tcl
+/Testing/
+/libarray.a
+/array_test
