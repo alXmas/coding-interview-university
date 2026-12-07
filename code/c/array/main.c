@@ -51,3 +51,7 @@ static bool resize(Numbers *v, int new_capacity) {
 
   return true;
 }
+
+size_t size(const Numbers *v) {
+  return v->count;
+}
