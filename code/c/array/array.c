@@ -2,8 +2,6 @@
 
 #include <stdlib.h>
 
-static bool resize(Numbers *v, int new_capacity);
-
 static bool resize(Numbers *v, int new_capacity) {
   int *rel = realloc(v->items, sizeof(int) * new_capacity);
   v->capacity = new_capacity;
