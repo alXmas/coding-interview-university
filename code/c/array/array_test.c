@@ -1,6 +1,7 @@
 #include "array.h"
 #include "test_help.h"
 
+#include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -56,23 +57,43 @@ int main(int argc, char **argv) {
   };
 
   if (argc > 2) {
-    fprintf(stderr, "Usage: %s [scenario]\n", argv[0]);
+    fprintf(stderr, "Usage: %s [scenario[:line]]\n", argv[0]);
     return EXIT_FAILURE;
   }
 
+  char *scenario = argc == 2 ? argv[1] : NULL;
+  char *separator = scenario ? strchr(scenario, ':') : NULL;
+  if (separator) {
+    *separator = '\0';
+    const char *line_text = separator + 1;
+    char *end;
+    errno = 0;
+    test_check_line = strtol(line_text, &end, 10);
+    if (*line_text < '0' || *line_text > '9' ||
+        *end != '\0' || errno == ERANGE || test_check_line < 1) {
+      fprintf(stderr, "Invalid check line: %s\n", line_text);
+      return EXIT_FAILURE;
+    }
+  }
+
   for (size_t i = 0; i < sizeof tests / sizeof tests[0]; ++i) {
-    if (argc == 2 && strcmp(argv[1], tests[i].name) != 0) {
+    if (scenario && strcmp(scenario, tests[i].name) != 0) {
       continue;
     }
 
     const int result = tests[i].run();
-    if (argc == 2 || result != EXIT_SUCCESS) {
+    if (test_check_line != 0 && !test_check_found) {
+      fprintf(stderr, "No check at array_test.c:%ld in scenario %s\n",
+              test_check_line, tests[i].name);
+      return EXIT_FAILURE;
+    }
+    if (scenario || result != EXIT_SUCCESS) {
       return result;
     }
   }
 
-  if (argc == 2) {
-    fprintf(stderr, "Unknown scenario: %s\n", argv[1]);
+  if (scenario) {
+    fprintf(stderr, "Unknown scenario: %s\n", scenario);
     return EXIT_FAILURE;
   }
 
