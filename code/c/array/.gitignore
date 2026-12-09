@@ -6,7 +6,6 @@
 # CMake artifacts from in-source builds
 /CMakeCache.txt
 /CMakeFiles/
-/Makefile
 /build.ninja
 /.ninja_deps
 /.ninja_log

@@ -24,3 +24,9 @@ bool is_empty(const Numbers *v) {
   return v -> count == 0;
 }
 
+int at(const Numbers *v, int index) {
+  if (index < 0 || (size_t)index >= v->count) {
+    abort();
+  }
+  return v->items[index];
+}
