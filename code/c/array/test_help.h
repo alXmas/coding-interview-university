@@ -9,22 +9,8 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-static long test_check_line;
-static bool test_check_found;
-
-static inline bool test_should_run_check(long line) {
-  if (test_check_line == line) {
-    test_check_found = true;
-    return true;
-  }
-  return test_check_line == 0;
-}
-
 #define CHECK(condition)                                                       \
   do {                                                                         \
-    if (!test_should_run_check(__LINE__)) {                                     \
-      break;                                                                   \
-    }                                                                          \
     if (!(condition)) {                                                        \
       fprintf(stderr, "%s:%d: check failed: %s\n", __FILE__, __LINE__,         \
               #condition);                                                     \
@@ -34,9 +20,6 @@ static inline bool test_should_run_check(long line) {
 
 #define CHECK_ERROR(expression)                                                \
   do {                                                                         \
-    if (!test_should_run_check(__LINE__)) {                                     \
-      break;                                                                   \
-    }                                                                          \
     const pid_t check_error_child = fork();                                    \
     if (check_error_child == 0) {                                              \
       (void)(expression);                                                      \

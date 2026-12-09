@@ -1,101 +1,94 @@
 #include "array.h"
 #include "test_help.h"
 
-#include <errno.h>
-#include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
-static int unallocated(void) {
-  const Numbers vector = {0};
-  CHECK(size(&vector) == 0);
-  CHECK(capacity(&vector) == 0);
-  CHECK(is_empty(&vector));
-  CHECK_ERROR(at(&vector, 0));
-  return EXIT_SUCCESS;
-}
+static int test_empty(void) {
+  const Numbers empty = {0};
+  CHECK(is_empty(&empty));
 
-static int reserved(void) {
-  int items[4] = {0};
-  const Numbers vector = {.items = items, .count = 0, .capacity = 4};
-  CHECK(size(&vector) == 0);
-  CHECK(capacity(&vector) == 4);
-  CHECK(is_empty(&vector));
-  CHECK_ERROR(at(&vector, 0));
-  return EXIT_SUCCESS;
-}
-
-static int populated(void) {
   int items[4] = {10, 20};
-  const Numbers vector = {.items = items, .count = 2, .capacity = 4};
-  CHECK(size(&vector) == 2);
-  CHECK(capacity(&vector) == 4);
+  Numbers vector = {.items = items, .capacity = 4};
+  CHECK(is_empty(&vector));
+
+  vector.count = 2;
   CHECK(!is_empty(&vector));
-  CHECK(at(&vector, 1) == 20);
+  return EXIT_SUCCESS;
+}
+
+static int test_size(void) {
+  const Numbers empty = {0};
+  CHECK(size(&empty) == 0);
+
+  int items[4] = {10, 20};
+  Numbers vector = {.items = items, .capacity = 4};
+  CHECK(size(&vector) == 0);
+
+  vector.count = 2;
+  CHECK(size(&vector) == 2);
+  return EXIT_SUCCESS;
+}
+
+static int test_capacity(void) {
+  const Numbers empty = {0};
+  CHECK(capacity(&empty) == 0);
+
+  int items[4] = {10, 20};
+  Numbers vector = {.items = items, .capacity = 4};
+  CHECK(capacity(&vector) == 4);
+
+  vector.count = 2;
+  CHECK(capacity(&vector) == 4);
   return EXIT_SUCCESS;
 }
 
 static int test_at(void) {
+  const Numbers empty = {0};
+  CHECK_ERROR(at(&empty, 0));
+
   int items[4] = {10, 20};
+  const Numbers reserved = {.items = items, .capacity = 4};
+  CHECK_ERROR(at(&reserved, 0));
+
   const Numbers vector = {.items = items, .count = 2, .capacity = 4};
-  CHECK(at(&vector, 0) == 10);
-  CHECK(at(&vector, 1) == 20);
   CHECK_ERROR(at(&vector, -1));
   CHECK_ERROR(at(&vector, 2));
+  CHECK(at(&vector, 0) == 10);
+  CHECK(at(&vector, 1) == 20);
   return EXIT_SUCCESS;
 }
 
-int main(int argc, char **argv) {
-  const struct {
-    const char *name;
-    int (*run)(void);
-  } tests[] = {
-      {"unallocated", unallocated},
-      {"reserved", reserved},
-      {"populated", populated},
-      {"at", test_at},
-  };
+static int test_push(void) {
+  Numbers vector = {0};
+  push(&vector, 1);
+  CHECK(size(&vector) == 1);
+  CHECK(capacity(&vector) == 16);
+  CHECK(!is_empty(&vector));
+  CHECK(vector.items[0] == 1);
 
-  if (argc > 2) {
-    fprintf(stderr, "Usage: %s [scenario[:line]]\n", argv[0]);
-    return EXIT_FAILURE;
+  for (int item = 2; item <= 16; ++item) {
+    push(&vector, item);
+  }
+  CHECK(size(&vector) == 16);
+  CHECK(capacity(&vector) == 16);
+
+  push(&vector, 17);
+  CHECK(size(&vector) == 17);
+  CHECK(capacity(&vector) == 32);
+  for (int index = 0; index < 17; ++index) {
+    CHECK(vector.items[index] == index + 1);
   }
 
-  char *scenario = argc == 2 ? argv[1] : NULL;
-  char *separator = scenario ? strchr(scenario, ':') : NULL;
-  if (separator) {
-    *separator = '\0';
-    const char *line_text = separator + 1;
-    char *end;
-    errno = 0;
-    test_check_line = strtol(line_text, &end, 10);
-    if (*line_text < '0' || *line_text > '9' ||
-        *end != '\0' || errno == ERANGE || test_check_line < 1) {
-      fprintf(stderr, "Invalid check line: %s\n", line_text);
-      return EXIT_FAILURE;
-    }
-  }
-
-  for (size_t i = 0; i < sizeof tests / sizeof tests[0]; ++i) {
-    if (scenario && strcmp(scenario, tests[i].name) != 0) {
-      continue;
-    }
-
-    const int result = tests[i].run();
-    if (test_check_line != 0 && !test_check_found) {
-      fprintf(stderr, "No check at array_test.c:%ld in scenario %s\n",
-              test_check_line, tests[i].name);
-      return EXIT_FAILURE;
-    }
-    if (scenario || result != EXIT_SUCCESS) {
-      return result;
-    }
-  }
-
-  if (scenario) {
-    fprintf(stderr, "Unknown scenario: %s\n", scenario);
-    return EXIT_FAILURE;
-  }
-
+  free(vector.items);
   return EXIT_SUCCESS;
+}
+
+int main(void) {
+  int failures = 0;
+  failures += test_empty() != EXIT_SUCCESS;
+  failures += test_size() != EXIT_SUCCESS;
+  failures += test_capacity() != EXIT_SUCCESS;
+  failures += test_at() != EXIT_SUCCESS;
+  failures += test_push() != EXIT_SUCCESS;
+  return failures == 0 ? EXIT_SUCCESS : EXIT_FAILURE;
 }

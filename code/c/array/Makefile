@@ -1,22 +1,15 @@
 BUILD_DIR ?= build
-SCENARIOS := unallocated reserved populated at
-LINE_GOALS := $(foreach goal,$(MAKECMDGOALS),$(if $(findstring :,$(goal)),$(goal)))
-LINE_TARGETS := $(subst :,\:,$(strip $(LINE_GOALS)))
+DEBUG_BUILD_DIR ?= build-debug
+.PHONY: test build gdb
 
-export CHECK
-
-.PHONY: test build $(SCENARIOS) $(LINE_TARGETS)
-
-ifneq ($(LINE_TARGETS),)
-test: $(LINE_TARGETS)
-else
 test: build
-	"$(BUILD_DIR)/array_test" $${CHECK:+"$$CHECK"}
-endif
-
-$(SCENARIOS) $(LINE_TARGETS): build
-	"$(BUILD_DIR)/array_test" "$@"
+	ctest --test-dir "$(BUILD_DIR)" --output-on-failure
 
 build:
 	cmake -S . -B "$(BUILD_DIR)" -DBUILD_TESTING=ON
 	cmake --build "$(BUILD_DIR)"
+
+gdb:
+	cmake -S . -B "$(DEBUG_BUILD_DIR)" -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Debug
+	cmake --build "$(DEBUG_BUILD_DIR)"
+	gdb -q -tui --args "$(DEBUG_BUILD_DIR)/array_test"
