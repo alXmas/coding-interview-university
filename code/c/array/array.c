@@ -20,24 +20,40 @@ static bool resize(Numbers *v, size_t new_capacity) {
   return true;
 }
 
-size_t size(const Numbers *v) {
+void numbers_free(Numbers *v) {
+  if (v == NULL) {
+    return;
+  }
+  free(v->items);
+  v->items = NULL;
+  v->count = 0;
+  v->capacity = 0;
+}
+
+size_t numbers_size(const Numbers *v) {
+  assert(v != NULL);
   return v->count;
 }
 
-size_t capacity(const Numbers *v) {
+size_t numbers_capacity(const Numbers *v) {
+  assert(v != NULL);
   return v->capacity;
 }
 
-bool is_empty(const Numbers *v) {
-  return v -> count == 0;
+bool numbers_is_empty(const Numbers *v) {
+  assert(v != NULL);
+  return v->count == 0;
 }
 
-int at(const Numbers *v, int index) {
-  assert(index >= 0 && (size_t)index < v->count);
-  return 1;
+int numbers_at(const Numbers *v, size_t index) {
+  assert(v != NULL);
+  assert(index < v->count);
+
+  return v->items[index];
 }
 
-void push(Numbers *v, int el) {
+void numbers_push(Numbers *v, int item) {
+  assert(v != NULL);
   if (v->count == v->capacity) {
     if (v->capacity > SIZE_MAX / 2) {
       abort();
@@ -49,6 +65,6 @@ void push(Numbers *v, int el) {
     }
   }
 
-  v->items[v->count] = el;
+  v->items[v->count] = item;
   ++v->count;
 }

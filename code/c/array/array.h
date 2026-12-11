@@ -10,17 +10,19 @@ typedef struct {
   size_t capacity;
 } Numbers;
 
-size_t size(const Numbers *v);
-size_t capacity(const Numbers *v);
-bool is_empty(const Numbers *v);
-int at(const Numbers *v, int index);
+void numbers_free(Numbers *v);
 
-void insert(Numbers *v, int index, int item);
-void prepend(Numbers *v, int item);
-void pop(Numbers *v);
-//void delete(Numbers *v, int index);
-void rem(Numbers *v, int item);
-int find(Numbers *v, int item);
-void push(Numbers *v, int el);
+size_t numbers_size(const Numbers *v);
+size_t numbers_capacity(const Numbers *v);
+bool numbers_is_empty(const Numbers *v);
+int numbers_at(const Numbers *v, size_t index);
+
+void numbers_push(Numbers *v, int item);
+void numbers_insert(Numbers *v, size_t index, int item);
+void numbers_prepend(Numbers *v, int item);
+void numbers_pop(Numbers *v);
+void numbers_delete(Numbers *v, size_t index);
+void numbers_remove(Numbers *v, int item);
+ptrdiff_t numbers_find(const Numbers *v, int item);
 
 #endif
