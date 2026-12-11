@@ -18,3 +18,15 @@ Thumbs.db
 
 # Sublime Files
 .sublime
+# added automatically by ya tool
+code/.aisuite/preset_installations.json
+code/.aisuite/managed_artifacts.json
+code/.aisuite/setup.lock
+code/.aisuite/setup_log.jsonl
+code/.aisuite/setup_state.json
+code/.opencode
+code/opencode.json
+code/opencode.jsonc
+code/.claude
+code/.codex
+code/.agents/

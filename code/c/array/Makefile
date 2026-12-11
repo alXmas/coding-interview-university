@@ -1,15 +1,21 @@
-BUILD_DIR ?= build
-DEBUG_BUILD_DIR ?= build-debug
-.PHONY: test build gdb
+CC := cc
+CFLAGS := -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -g -O1 -fsanitize=address,undefined
+LDFLAGS := -fsanitize=address,undefined
+TARGET := array_test
+SRCS := array.c array_test.c
 
-test: build
-	ctest --test-dir "$(BUILD_DIR)" --output-on-failure
+.PHONY: all test debug clean
 
-build:
-	cmake -S . -B "$(BUILD_DIR)" -DBUILD_TESTING=ON
-	cmake --build "$(BUILD_DIR)"
+all: $(TARGET)
 
-gdb:
-	cmake -S . -B "$(DEBUG_BUILD_DIR)" -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Debug
-	cmake --build "$(DEBUG_BUILD_DIR)"
-	gdb -q -tui --args "$(DEBUG_BUILD_DIR)/array_test"
+$(TARGET): $(SRCS) array.h test_help.h
+	$(CC) $(CFLAGS) $(SRCS) -o $(TARGET) $(LDFLAGS)
+
+test: $(TARGET)
+	./$(TARGET)
+
+debug: $(TARGET)
+	lldb ./$(TARGET)
+
+clean:
+	rm -rf $(TARGET) $(TARGET).dSYM

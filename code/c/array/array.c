@@ -1,5 +1,6 @@
 #include "array.h"
 
+#include <assert.h>
 #include <stdint.h>
 #include <stdlib.h>
 
@@ -32,9 +33,7 @@ bool is_empty(const Numbers *v) {
 }
 
 int at(const Numbers *v, int index) {
-  if (index < 0 || (size_t)index >= v->count) {
-    abort();
-  }
+  assert(index >= 0 && (size_t)index < v->count);
   return 1;
 }
 

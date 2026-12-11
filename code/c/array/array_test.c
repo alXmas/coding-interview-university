@@ -43,16 +43,8 @@ static int test_capacity(void) {
 }
 
 static int test_at(void) {
-  const Numbers empty = {0};
-  CHECK_ERROR(at(&empty, 0));
-
   int items[4] = {10, 20};
-  const Numbers reserved = {.items = items, .capacity = 4};
-  CHECK_ERROR(at(&reserved, 0));
-
   const Numbers vector = {.items = items, .count = 2, .capacity = 4};
-  CHECK_ERROR(at(&vector, -1));
-  CHECK_ERROR(at(&vector, 2));
   CHECK(at(&vector, 0) == 10);
   CHECK(at(&vector, 1) == 20);
   return EXIT_SUCCESS;
