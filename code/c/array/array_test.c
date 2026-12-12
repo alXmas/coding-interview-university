@@ -2,6 +2,7 @@
 #include "test_help.h"
 
 #include <stdlib.h>
+#include <string.h>
 
 static int test_empty(void) {
   const Numbers empty = {0};
@@ -78,6 +79,21 @@ static int test_push(void) {
   return EXIT_SUCCESS;
 }
 
+static int test_insert() {
+  int items[5] = { 0, 1, 2, 3, 4};
+  int expected_items[5] = { 4,1,2,3,4};
+  Numbers vector = { .items = items, .count = 5, .capacity = 10 };
+
+  numbers_insert(&vector, 0, 4);
+
+  CHECK(numbers_size(&vector) == 5);
+  CHECK(numbers_at(&vector, 0 ) == 4);
+  CHECK(0 == memcmp(vector.items, expected_items, sizeof(items)));
+
+  return EXIT_SUCCESS;
+}
+
+
 int main(void) {
   int failures = 0;
   failures += test_empty() != EXIT_SUCCESS;
@@ -85,5 +101,7 @@ int main(void) {
   failures += test_capacity() != EXIT_SUCCESS;
   failures += test_at() != EXIT_SUCCESS;
   failures += test_push() != EXIT_SUCCESS;
+  failures += test_insert() != EXIT_SUCCESS;
+
   return failures == 0 ? EXIT_SUCCESS : EXIT_FAILURE;
 }

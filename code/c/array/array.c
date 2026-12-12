@@ -68,3 +68,8 @@ void numbers_push(Numbers *v, int item) {
   v->items[v->count] = item;
   ++v->count;
 }
+
+void numbers_insert(Numbers *v, size_t index, int item) {
+  assert(v != NULL);
+  v->items[index] = item;
+}
