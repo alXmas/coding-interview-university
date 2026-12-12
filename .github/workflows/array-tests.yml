@@ -25,11 +25,5 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Configure
-        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-
-      - name: Build
-        run: cmake --build build
-
       - name: Run tests
-        run: ctest --test-dir build --output-on-failure
+        run: make test

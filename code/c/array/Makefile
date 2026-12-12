@@ -15,7 +15,7 @@ test: $(TARGET)
 	./$(TARGET)
 
 debug: $(TARGET)
-	lldb ./$(TARGET)
+	gdb ./$(TARGET)
 
 clean:
 	rm -rf $(TARGET) $(TARGET).dSYM
