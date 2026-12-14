@@ -79,20 +79,33 @@ static int test_push(void) {
   return EXIT_SUCCESS;
 }
 
-static int test_insert() {
-  int items[5] = { 0, 1, 2, 3, 4};
-  int expected_items[5] = { 4,1,2,3,4};
-  Numbers vector = { .items = items, .count = 5, .capacity = 10 };
+static int test_insert(void) {
+  int items[5] = {0, 1, 2, 3, 4};
+  int expected_items[5] = {4, 1, 2, 3, 4};
+  Numbers vector = {.items = items, .count = 5, .capacity = 10};
 
   numbers_insert(&vector, 0, 4);
 
   CHECK(numbers_size(&vector) == 5);
-  CHECK(numbers_at(&vector, 0 ) == 4);
+  CHECK(numbers_at(&vector, 0) == 4);
   CHECK(0 == memcmp(vector.items, expected_items, sizeof(items)));
 
   return EXIT_SUCCESS;
 }
 
+static int test_prepend(void) {
+  int items[5] = {0, 1, 2, 3, 4};
+  int expected_items[6] = {7, 0, 1, 2, 3, 4};
+  Numbers vector = {.items = items, .count = 5, .capacity = 10};
+
+  numbers_prepend(&vector, 7);
+
+  CHECK(numbers_size(&vector) == 6);
+  CHECK(numbers_at(&vector, 0) == 7);
+  CHECK(0 == memcmp(vector.items, expected_items, sizeof(items)));
+
+  return EXIT_SUCCESS;
+}
 
 int main(void) {
   int failures = 0;
@@ -102,6 +115,7 @@ int main(void) {
   failures += test_at() != EXIT_SUCCESS;
   failures += test_push() != EXIT_SUCCESS;
   failures += test_insert() != EXIT_SUCCESS;
+  failures += test_prepend() != EXIT_SUCCESS;
 
   return failures == 0 ? EXIT_SUCCESS : EXIT_FAILURE;
 }

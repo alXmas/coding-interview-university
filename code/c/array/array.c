@@ -73,3 +73,15 @@ void numbers_insert(Numbers *v, size_t index, int item) {
   assert(v != NULL);
   v->items[index] = item;
 }
+
+void numbers_prepend(Numbers *v, int item) {
+  assert(v != NULL);
+
+  int result_items[v->count + 1];
+  for (size_t i = 0; i < v->count; i++) {
+    result_items[i + 1] = v->items[i];
+  }
+  result_items[0] = item;
+  v->items = result_items;
+  v->count += 1;
+}
