@@ -88,7 +88,7 @@ static int test_insert(void) {
 
   CHECK(numbers_size(&vector) == 5);
   CHECK(numbers_at(&vector, 0) == 4);
-  CHECK(0 == memcmp(vector.items, expected_items, sizeof(items)));
+  CHECK(0 == memcmp(vector.items, expected_items, sizeof(expected_items)));
 
   return EXIT_SUCCESS;
 }
@@ -102,7 +102,7 @@ static int test_prepend(void) {
 
   CHECK(numbers_size(&vector) == 6);
   CHECK(numbers_at(&vector, 0) == 7);
-  CHECK(0 == memcmp(vector.items, expected_items, sizeof(items)));
+  CHECK(0 == memcmp(vector.items, expected_items, sizeof(expected_items)));
 
   return EXIT_SUCCESS;
 }
@@ -115,7 +115,7 @@ static int test_pop(void) {
   numbers_pop(&vector);
 
   CHECK(numbers_size(&vector) == 4);
-  CHECK(0 == memcmp(vector.items, expected_items, sizeof(items)));
+  CHECK(0 == memcmp(vector.items, expected_items, sizeof(expected_items)));
 
   return EXIT_SUCCESS;
 }

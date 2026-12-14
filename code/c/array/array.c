@@ -87,11 +87,12 @@ void numbers_prepend(Numbers *v, int item) {
 }
 
 void numbers_pop(Numbers *v) {
-  int result[v->count - 1];
-  for (int i = 0; i < v->count - 1; i++) {
-    result[i] = v->items[i];
+  int result_items[v->count - 1];
+
+  for (size_t i = 0; i < v->count - 1; i++) {
+    result_items[i] = v->items[i];
   }
 
-  v->items = result;
+  v->items = result_items;
   v->count -= 1;
 }
