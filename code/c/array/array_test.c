@@ -107,6 +107,19 @@ static int test_prepend(void) {
   return EXIT_SUCCESS;
 }
 
+static int test_pop(void) {
+  int items[5] = {0, 1, 2, 3, 4};
+  int expected_items[4] = {0, 1, 2, 3};
+  Numbers vector = {.items = items, .count = 5, .capacity = 10};
+
+  numbers_pop(&vector);
+
+  CHECK(numbers_size(&vector) == 4);
+  CHECK(0 == memcmp(vector.items, expected_items, sizeof(items)));
+
+  return EXIT_SUCCESS;
+}
+
 int main(void) {
   int failures = 0;
   failures += test_empty() != EXIT_SUCCESS;
@@ -116,6 +129,7 @@ int main(void) {
   failures += test_push() != EXIT_SUCCESS;
   failures += test_insert() != EXIT_SUCCESS;
   failures += test_prepend() != EXIT_SUCCESS;
+  failures += test_pop() != EXIT_SUCCESS;
 
   return failures == 0 ? EXIT_SUCCESS : EXIT_FAILURE;
 }
