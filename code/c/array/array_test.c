@@ -112,7 +112,29 @@ static int test_pop(void) {
   int expected_items[4] = {0, 1, 2, 3};
   Numbers vector = {.items = items, .count = 5, .capacity = 10};
 
-  numbers_pop(&vector);
+  CHECK(numbers_pop(&vector) == 4);
+  CHECK(numbers_size(&vector) == 4);
+  CHECK(0 == memcmp(vector.items, expected_items, sizeof(expected_items)));
+
+  return EXIT_SUCCESS;
+}
+
+static int test_find(void) {
+  int items[5] = {0, 1, 2, 3, 4};
+  Numbers vector = {.items = items, .count = 5, .capacity = 10};
+
+  CHECK(numbers_find(&vector, 100) == -1);
+  CHECK(numbers_find(&vector, 3) == 3);
+
+  return EXIT_SUCCESS;
+}
+
+static int test_delete(void) {
+  int items[5] = {0, 3, 3, 3, 4};
+  int expected_items[4] = {0, 3, 3, 4};
+  Numbers vector = {.items = items, .count = 5, .capacity = 10};
+
+  numbers_delete(&vector, 3);
 
   CHECK(numbers_size(&vector) == 4);
   CHECK(0 == memcmp(vector.items, expected_items, sizeof(expected_items)));
@@ -130,6 +152,8 @@ int main(void) {
   failures += test_insert() != EXIT_SUCCESS;
   failures += test_prepend() != EXIT_SUCCESS;
   failures += test_pop() != EXIT_SUCCESS;
+  failures += test_find() != EXIT_SUCCESS;
+  failures += test_delete() != EXIT_SUCCESS;
 
   return failures == 0 ? EXIT_SUCCESS : EXIT_FAILURE;
 }

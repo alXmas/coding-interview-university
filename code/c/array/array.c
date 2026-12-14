@@ -86,8 +86,9 @@ void numbers_prepend(Numbers *v, int item) {
   v->count += 1;
 }
 
-void numbers_pop(Numbers *v) {
-  int result_items[v->count - 1];
+int numbers_pop(Numbers *v) {
+  int result_items = (int *)malloc(sizeof(int) * (v->count - 1));
+  int result = v->items[v->count - 1];
 
   for (size_t i = 0; i < v->count - 1; i++) {
     result_items[i] = v->items[i];
@@ -95,4 +96,22 @@ void numbers_pop(Numbers *v) {
 
   v->items = result_items;
   v->count -= 1;
+  free
+
+      return result;
+}
+
+int numbers_find(Numbers *v, int item) {
+  for (size_t i = 0; i < v->count; i++) {
+    if (v->items[i] == item) {
+      return (int)i;
+    }
+  }
+  return -1;
+}
+
+void numbers_delete(Numbers *v, size_t index) {
+  int result_items[v->count - 1];
+
+  v->items = result_items;
 }
